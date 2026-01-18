@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halo Enggar</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #222; /* Background gelap agar foto menonjol */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Gaya untuk tulisan di atas foto */
+        .centered-text {
+            position: absolute;
+            top: 30px; /* Posisi di atas */
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* Shadow agar teks sangat jelas terbaca */
+            text-shadow: 3px 3px 0px #000, 
+                         -1px -1px 0px #000,  
+                          1px -1px 0px #000,
+                         -1px  1px 0px #000,
+                          1px  1px 0px #000;
+            width: 100%;
+            text-align: center;
+            pointer-events: none; /* Klik akan tembus ke gambar */
+        }
+
+        img {
+            display: block;
+            max-width: 90vw;
+            max-height: 80vh;
+            border: 5px solid white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="centered-text" id="greeting">HALO ENGGAR</div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Macaca_nigra_self-portrait_large.jpg" alt="Monkey Selfie">
+    </div>
+
+    <script>
+        // Sedikit animasi JS saat halaman dibuka
+        window.onload = function() {
+            const text = document.getElementById('greeting');
+            text.style.opacity = "0";
+            text.style.transition = "opacity 2s";
+            
+            setTimeout(() => {
+                text.style.opacity = "1";
+                console.log("Gambar dan teks untuk Enggar siap!");
+            }, 500);
+        };
+    </script>
+
+</body>
+</html>
+
